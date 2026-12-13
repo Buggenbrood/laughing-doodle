@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!config
+!core
+!templates
+!tests
+**/__pycache__
+!.wheels

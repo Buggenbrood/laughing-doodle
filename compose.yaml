@@ -1,0 +1,13 @@
+services:
+  preview:
+    image: lernstand:0.2.0-dev.1
+    build: .
+    ports:
+      - "127.0.0.1:8800:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ulimits:
+      core: 0

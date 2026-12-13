@@ -1,34 +1,39 @@
-# Lernstand
+# Lernstand • Docker-Vorschau 0.2.0-dev.1
 
-Die Anwendung läuft ohne Build und externe Bibliotheken. Im Projektordner
-`python3 -m http.server 8000 --bind 127.0.0.1` starten und
-[die Übersicht](http://127.0.0.1:8000) öffnen.
+Schreibgeschütztes Dashboard mit fiktiven Daten für den Rechenfall LH-T04.
+Die Gruppen lassen sich über Auswahlfeld und Vergleichsliste öffnen.
+Keine Eingabe, keine Speicherung von Personendaten. Ausschließlich lokal testen.
+Der Prototyp hat weder Anmeldung noch TLS und darf nicht im LAN veröffentlicht werden.
 
-Der Themenplan 015 enthält 46 Themen in 13 Lernabschnitten mit insgesamt
-66 Stunden und 45 Minuten Sollzeit aus der Vorlage. Die Mitglieder und ihre
-Zeiten sind Beispieldaten.
+## Vorschau mit vorhandenem Image
 
-1. Unter **Lehrpläne** einen Plan erstellen und Themen mit Abschnitt und Sollzeit ergänzen.
-2. Unter **Gruppen** eine Gruppe erstellen und genau einen Plan auswählen.
-   Mehrere Gruppen dürfen denselben Plan verwenden. Änderungen am Plan gelten für alle.
-3. In der **Übersicht** die Gruppe auswählen und Mitglieder hinzufügen.
-4. Eine Person öffnen und pro Thema die gesamte bisherige Istzeit in Stunden und Minuten eintragen.
-   Eine neue Eingabe ersetzt den bisherigen Wert. Beim Lehrplanwechsel bleiben die Zeiten je Thema erhalten.
+Docker Engine für Linux/amd64 mit Compose v2 vorausgesetzt. Im Projektverzeichnis ausführen.
 
-## Berechnung
+```sh
+docker load -i Lernstand-Docker.tar.gz
+docker compose up -d --no-build --pull never
+```
 
-Je Thema wird maximal die Sollzeit angerechnet. Die Summe der angerechneten Minuten
-geteilt durch die Summe der Sollminuten ergibt den Fortschritt je Abschnitt und Person.
-Für die Gruppe zählen alle aktiven Mitglieder mit jeweils der vollen Sollzeit.
-Leere Pläne und Gruppen ohne aktive Mitglieder zeigen 0 %. Die Anzeige rundet auf
-ganze Prozent und zeigt 100 % erst bei vollständiger Erfüllung.
+[Dashboard öffnen](http://127.0.0.1:8800/). Mit `docker compose down` beenden.
+Das Image ist ein unsignierter Entwicklungsstand. Die Archivprüfsumme prüft ausschließlich die Übertragung.
 
-## Speicherung und Tests
+## Aus dem Quellcode bauen
 
-Alle Daten liegen ausschließlich im localStorage des aktuellen Browserprofils je
-Webadresse. Beim Löschen der Websitedaten gehen die Einträge verloren.
-Es gibt keine Anmeldung, Synchronisierung oder Sicherung. Zum Ausprobieren
-Beispieldaten verwenden.
+Auf Linux x86-64 mit CPython 3.13 und pip werden für die Vorbereitung Internetzugriff und ein lokaler Docker-Daemon benötigt.
+Die Wheels müssen zur Image-Plattform passen.
 
-Für den Browsertest die Anwendung auf Port 8000 starten, Python Playwright und Chromium
-installieren und `python3 tests/browser.py` ausführen. Der Test verwendet ein isoliertes Browserprofil.
+```sh
+python3.13 -m pip download --only-binary=:all: --require-hashes -r requirements.txt -d .wheels
+docker compose up --build -d
+docker compose exec -T preview python -m unittest discover -v
+```
+
+Die SQLCipher-Meldungen zu falschen Schlüsseln beim Negativtest sind erwartet.
+Optional auf dem Host mit Python Playwright und Chromium `python tests/preview.py` ausführen.
+Die Tests legen temporäre Datenbanken mit zufälligen Schlüsseln an. Der Webprozess verwendet keinen Datenbankzugang.
+
+## Projektstand
+
+- [Dokumentenabgleich und Entwicklungsplan](docs/PLAN.md)
+- [Prüfprotokoll und offene Nachweise](docs/TESTS.md)
+- Die Browser-Alpha liegt unter `legacy/` und bleibt über das Tag `v0.1.0-alpha.1` verfügbar. Sie ist vom Docker-Build ausgeschlossen. Keine Übernahme von Browser- oder Excel-Daten.

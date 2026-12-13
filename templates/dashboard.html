@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausbildungsstand · Lernstand</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#202c3c;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#202c3c;color:white}
+main,nav{max-width:1120px;padding:0 24px;margin:auto}
+nav,section,.row,a{display:flex;align-items:center;gap:16px}
+nav,.row{justify-content:space-between;flex-wrap:wrap}
+nav{height:74px;font-size:20px;letter-spacing:-.4px}
+nav span{font-size:13px;border:1px solid #8092ae;border-radius:20px;padding:4px 12px}
+svg{vertical-align:middle;margin-right:8px}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px;margin:0}
+main>.row{margin:38px 0 24px}
+select{font:inherit;background:white;padding:10px 16px;border:1px solid #ccd5e2;border-radius:9px}
+section{align-items:stretch}
+article,aside{background:white;border:1px solid #dfe5ec;border-radius:15px;overflow:hidden}
+article{flex:1;padding:22px;font-weight:600}
+article:first-child{background:#1d4ed8;color:white;border-color:#1d4ed8}
+strong{font-size:36px;display:block;margin:9px 0;letter-spacing:-1px}
+small,p,footer{font-weight:400;color:#536479;font-size:14px}
+article:first-child small{color:#e0eaff}
+aside{margin-top:24px}
+h2{font-size:20px;margin:20px 24px}
+a{padding:20px 24px;text-decoration:none;color:inherit;border-top:1px solid #e6ebf0}
+a:hover,a[aria-current]{background:#edf4ff}
+a div:first-child{width:24%}
+a small{display:block}
+.track{flex:1;height:10px;border-radius:8px;background:#e9edf4;overflow:hidden}
+.track div{height:100%}
+a span{width:16%;text-align:right}
+a em{font-size:23px;color:#1d4ed8}
+footer{padding:18px 0 40px}
+@media(max-width:740px){section{flex-direction:column;gap:10px}article{padding:14px 18px}strong{font-size:27px;margin:0}main,nav{padding:0 14px}a{padding:14px;gap:10px;flex-wrap:wrap}a div:first-child{width:100%}a span{width:auto}main>.row{margin:22px 0 14px}nav{font-size:17px}}
+</style>
+<header><nav><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3264eb"/><path d="M8 24v-7m8 7V12m8 12V6" stroke="white" stroke-width="4"/></svg>Lernstand</b><span>Docker · Vorschau</span></nav></header>
+<main>
+<div class="row"><h1>Ausbildungsstand</h1>
+<select aria-label="Gruppe auswählen" onchange="location.href=this.value"><option value="/">Alle Gruppen</option>
+{% for name in groups %}<option value="/gruppe/{{ name }}/" {% if group == name %}selected{% endif %}>Gruppe {{ name }}</option>{% endfor %}</select></div>
+<section>
+<article>Personenbezogen<strong>{{ summary.people }}</strong><small>{{ summary.rated }} gewertete Helfer</small></article>
+<article>Stundenbezogen<strong>{{ summary.hours }}</strong><small>{{ summary.credit }} von {{ summary.target }} h angerechnet</small></article>
+<article>Q-Quote<strong>{{ summary.quota }}</strong><small>{{ summary.qualified }} von {{ summary.active }} mit Qualifikation</small></article>
+</section>
+<aside>
+<h2>Gruppenvergleich</h2>
+{% for name,s in groups.items %}
+<a href="/gruppe/{{ name }}/" {% if name == group %}aria-current="page"{% endif %}>
+<div><b>Gruppe {{ name }}</b><small>{{ s.active }} aktive Helfer</small></div>
+<div class="track"><div style="background:{{ s.color }};width:{{ s.width }}%"></div></div>
+<b>{{ s.people }}</b><span>{{ s.deficit }} h<small>fehlen</small></span><em>›</em></a>
+{% endfor %}
+</aside>
+<aside><h2>{% if group %}Gruppe {{ group }}{% else %}Alle Gruppen{% endif %} · Zeitbilanz</h2>
+<div class="row" style="padding:0 24px 20px"><div><small>Soll</small><br>{{ summary.target }} h</div><div><small>Tatsächliches IST</small><br>{{ summary.actual }} h</div><div><small>Angerechnet</small><br>{{ summary.credit }} h</div><div><small>Fehlende Zeit</small><br>{{ summary.deficit }} h</div></div></aside>
+<footer>Schreibgeschützte Vorschau mit fiktiven Daten aus Prüffall T04. Die Q-Werte sind beispielhaft ergänzt.</footer>
+</main></html>
