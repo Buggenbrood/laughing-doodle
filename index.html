@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lernstand · Ausbildungsverwaltung</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7f9;
+      color: #162d37;
+      font:
+        15px Arial,
+        sans-serif;
+    }
+    header,
+    article,
+    dialog {
+      background: white;
+      border: 1px solid #dfe6ea;
+    }
+    main,
+    nav {
+      max-width: 1160px;
+      margin: auto;
+      padding: 0 28px;
+    }
+    nav,
+    .row,
+    .inline,
+    button,
+    .brand,
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    nav {
+      height: 74px;
+      gap: 24px;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: -0.8px;
+      margin-right: 38px;
+    }
+    .brand svg {
+      background: #087970;
+      color: white;
+      width: 38px;
+      height: 38px;
+      padding: 7px;
+      border-radius: 11px;
+    }
+    svg {
+      width: 19px;
+      height: 19px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #d9e1e6;
+      border-radius: 9px;
+      padding: 11px 14px;
+      min-width: 0;
+    }
+    button,
+    select,
+    summary,
+    tr[data-click] {
+      cursor: pointer;
+    }
+    button,
+    select {
+      font-size: 14px;
+      font-weight: 600;
+      justify-content: center;
+    }
+    button:hover,
+    tr[data-click]:hover {
+      background: #eef8f7;
+    }
+    nav button,
+    .link {
+      border: none;
+      background: none;
+      color: #586b78;
+      padding: 9px;
+    }
+    nav button {
+      height: 100%;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      padding-top: 12px;
+    }
+    nav .on,
+    .link {
+      color: #05766c;
+      border-color: #05766c;
+    }
+    .primary {
+      background: #04786e;
+      color: white;
+      border-color: transparent;
+    }
+    .primary:hover {
+      background: #005e58;
+    }
+    .row {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    main > .row {
+      margin: 38px 0 24px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.45px;
+    }
+    p,
+    small,
+    footer {
+      color: #637583;
+      font-size: 14px;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .hero {
+      background: linear-gradient(112deg, #103840, #075b59);
+      border-radius: 17px;
+      color: white;
+      padding: 30px 38px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero > * {
+      position: relative;
+    }
+    .hero .waves {
+      position: absolute;
+      width: 60%;
+      height: 100%;
+      right: 0;
+      top: 0;
+    }
+    .hero small {
+      color: #c1dfdf;
+      margin: 0;
+    }
+    .hero h2 {
+      font-size: 25px;
+      margin: 6px 0 24px;
+    }
+    .stats {
+      display: flex;
+      gap: 26px;
+    }
+    .stats div + div {
+      padding-left: 26px;
+      border-left: 1px solid #ffffff36;
+    }
+    .stats b {
+      display: block;
+      font-size: 21px;
+      margin-bottom: 3px;
+    }
+    .ring {
+      display: grid;
+      place-content: center;
+      text-align: center;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #0c5051 61%, transparent 62%),
+        conic-gradient(#62e2bf var(--progress), #ffffff30 0);
+      margin-right: 28px;
+    }
+    .ring b {
+      font-size: 30px;
+    }
+    article {
+      border-radius: 16px;
+      margin: 24px 0;
+      overflow: hidden;
+      box-shadow: 0 2px 5px #182f4004;
+    }
+    article > .row,
+    summary {
+      padding: 21px 24px;
+    }
+    .count {
+      font-size: 14px;
+      color: #516673;
+      background: #eff3f6;
+      padding: 4px 9px;
+      border-radius: 15px;
+      margin-left: 6px;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      border: 1px solid #dae2e7;
+      border-radius: 9px;
+      padding-left: 12px;
+      color: #657683;
+    }
+    .search input {
+      width: 175px;
+      border: none;
+      font-size: 14px;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 15px 24px;
+      text-align: left;
+      border-top: 1px solid #e8edf0;
+    }
+    th {
+      background: #f8fafb;
+      font-size: 13px;
+      color: #596d79;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .badge {
+      color: #087353;
+      background: #e6f8ef;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 16px;
+      font-weight: bold;
+    }
+    .off {
+      background: #eee;
+      color: #666;
+    }
+    .track {
+      width: clamp(95px, 14vw, 200px);
+      background: #e8eef1;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .track div {
+      height: 8px;
+      background: #0ba491;
+      border-radius: 6px;
+    }
+    td:last-child {
+      color: #728591;
+      text-align: right;
+    }
+    dialog {
+      border-radius: 15px;
+      padding: 26px;
+      color: inherit;
+      width: min(470px, 94vw);
+    }
+    dialog::backdrop {
+      background: #10283180;
+    }
+    label {
+      display: grid;
+      gap: 7px;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: teal;
+    }
+    .danger {
+      color: #ac3030;
+    }
+    summary {
+      font-weight: bold;
+    }
+    summary span {
+      float: right;
+      color: #08776e;
+    }
+    footer {
+      text-align: center;
+      margin: 24px;
+    }
+    @media (max-width: 780px) {
+      main,
+      nav {
+        padding: 0 14px;
+      }
+      nav {
+        gap: 4px;
+        flex-wrap: wrap;
+        height: auto;
+        justify-content: center;
+      }
+      .brand {
+        width: 100%;
+        justify-content: center;
+        margin: 12px 0 0;
+      }
+      nav button {
+        font-size: 13px;
+        gap: 4px;
+        padding: 12px 6px;
+      }
+      .hero,
+      article > .row {
+        padding: 17px;
+      }
+      .stats {
+        gap: 10px;
+      }
+      .stats div + div {
+        padding-left: 10px;
+      }
+      .hero small {
+        font-size: 12px;
+      }
+      .ring {
+        width: 114px;
+        height: 114px;
+        margin: 0 auto;
+      }
+      .ring b {
+        font-size: 23px;
+      }
+      .inline {
+        flex-wrap: wrap;
+      }
+      td,
+      th {
+        padding: 12px;
+      }
+      h1 {
+        font-size: 27px;
+      }
+      main > .row {
+        margin: 24px 0 18px;
+      }
+      .search input {
+        width: 135px;
+      }
+    }
+  </style>
+  <header><nav></nav></header>
+  <main></main>
+  <dialog><form></form></dialog>
+  <script>
+    const template = [
+      {
+        id: 0,
+        section: "LA 1",
+        name: "1.1",
+        minutes: 120,
+      },
+      {
+        id: 1,
+        section: "LA 1",
+        name: "1.2",
+        minutes: 90,
+      },
+      {
+        id: 2,
+        section: "LA 1",
+        name: "1.3",
+        minutes: 60,
+      },
+      {
+        id: 3,
+        section: "LA 1",
+        name: "1.4",
+        minutes: 45,
+      },
+      {
+        id: 4,
+        section: "LA 1",
+        name: "1.5",
+        minutes: 30,
+      },
+      {
+        id: 5,
+        section: "LA 2",
+        name: "2.1",
+        minutes: 30,
+      },
+      {
+        id: 6,
+        section: "LA 2",
+        name: "2.2",
+        minutes: 60,
+      },
+      {
+        id: 7,
+        section: "LA 2",
+        name: "2.3",
+        minutes: 90,
+      },
+      {
+        id: 8,
+        section: "LA 2",
+        name: "2.4",
+        minutes: 120,
+      },
+      {
+        id: 9,
+        section: "LA 3",
+        name: "3.1",
+        minutes: 45,
+      },
+      {
+        id: 10,
+        section: "LA 3",
+        name: "3.2",
+        minutes: 30,
+      },
+      {
+        id: 11,
+        section: "LA 4",
+        name: "4.1",
+        minutes: 45,
+      },
+      {
+        id: 12,
+        section: "LA 4",
+        name: "4.2",
+        minutes: 30,
+      },
+      {
+        id: 13,
+        section: "LA 5",
+        name: "5.1",
+        minutes: 60,
+      },
+      {
+        id: 14,
+        section: "LA 5",
+        name: "5.2",
+        minutes: 120,
+      },
+      {
+        id: 15,
+        section: "LA 5",
+        name: "5.3",
+        minutes: 45,
+      },
+      {
+        id: 16,
+        section: "LA 6",
+        name: "6.1",
+        minutes: 15,
+      },
+      {
+        id: 17,
+        section: "LA 6",
+        name: "6.2",
+        minutes: 45,
+      },
+      {
+        id: 18,
+        section: "LA 7",
+        name: "7.1",
+        minutes: 30,
+      },
+      {
+        id: 19,
+        section: "LA 7",
+        name: "7.2",
+        minutes: 60,
+      },
+      {
+        id: 20,
+        section: "LA 7",
+        name: "7.3",
+        minutes: 180,
+      },
+      {
+        id: 21,
+        section: "LA 7",
+        name: "7.4",
+        minutes: 180,
+      },
+      {
+        id: 22,
+        section: "LA 8",
+        name: "8.1",
+        minutes: 45,
+      },
+      {
+        id: 23,
+        section: "LA 8",
+        name: "8.2",
+        minutes: 60,
+      },
+      {
+        id: 24,
+        section: "LA 9",
+        name: "9.1",
+        minutes: 60,
+      },
+      {
+        id: 25,
+        section: "LA 9",
+        name: "9.2",
+        minutes: 30,
+      },
+      {
+        id: 26,
+        section: "LA 9",
+        name: "9.3",
+        minutes: 180,
+      },
+      {
+        id: 27,
+        section: "LA 10",
+        name: "10.1",
+        minutes: 60,
+      },
+      {
+        id: 28,
+        section: "LA 10",
+        name: "10.2",
+        minutes: 90,
+      },
+      {
+        id: 29,
+        section: "LA 10",
+        name: "10.3",
+        minutes: 60,
+      },
+      {
+        id: 30,
+        section: "LA 11",
+        name: "11.1",
+        minutes: 30,
+      },
+      {
+        id: 31,
+        section: "LA 11",
+        name: "11.2",
+        minutes: 60,
+      },
+      {
+        id: 32,
+        section: "LA 12",
+        name: "12.1",
+        minutes: 45,
+      },
+      {
+        id: 33,
+        section: "LA 12",
+        name: "12.2",
+        minutes: 30,
+      },
+      {
+        id: 34,
+        section: "LA 12",
+        name: "12.3",
+        minutes: 300,
+      },
+      {
+        id: 35,
+        section: "LA 13",
+        name: "13.1",
+        minutes: 120,
+      },
+      {
+        id: 36,
+        section: "LA 13",
+        name: "13.2",
+        minutes: 120,
+      },
+      {
+        id: 37,
+        section: "LA 13",
+        name: "13.3",
+        minutes: 240,
+      },
+      {
+        id: 38,
+        section: "LA 13",
+        name: "13.4",
+        minutes: 120,
+      },
+      {
+        id: 39,
+        section: "LA 13",
+        name: "13.5",
+        minutes: 120,
+      },
+      {
+        id: 40,
+        section: "LA 13",
+        name: "13.6",
+        minutes: 90,
+      },
+      {
+        id: 41,
+        section: "LA 13",
+        name: "13.7",
+        minutes: 240,
+      },
+      {
+        id: 42,
+        section: "LA 13",
+        name: "13.8",
+        minutes: 60,
+      },
+      {
+        id: 43,
+        section: "LA 13",
+        name: "13.9",
+        minutes: 180,
+      },
+      {
+        id: 44,
+        section: "LA 13",
+        name: "13.10",
+        minutes: 45,
+      },
+      {
+        id: 45,
+        section: "LA 13",
+        name: "13.11",
+        minutes: 90,
+      },
+    ];
+    const paths = [
+      "M2 6l10-4 10 4-10 4z M2 11l10 4 10-4 M2 16l10 5 10-5",
+      "M3 3v18h18 M8 16v-5m5 5V5m5 11V8",
+      "M2 20v-2q0-5 7-5t7 5v2 M9 3a4 4 0 1 0 .01 0 M17 4q6 4 0 7m1 3q4 1 4 6",
+      "M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15",
+      "M12 5v14M5 12h14",
+      "M10 3a7 7 0 1 0 .01 0M15 15l6 6",
+      "M9 5l7 7-7 7",
+      "M15 5l-7 7 7 7",
+    ];
+    const icon = (i) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[i]}"/></svg>`;
+    const esc = (value) =>
+      String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll('"', "&quot;");
+    const time = (m) =>
+      Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
+    const sum = (list, fn) => list.reduce((total, x) => total + fn(x), 0);
+    const target = (list) => sum(list, (t) => t.minutes);
+    const actual = (person, t) => person.hours[t.id] || 0;
+    const credit = (person, list) =>
+      sum(list, (t) => Math.min(t.minutes, actual(person, t)));
+    const percent = (done, total) =>
+      total
+        ? Math.min(done < total ? 99 : 100, Math.round((done * 100) / total))
+        : 0;
+    const key = "lernstand-v1";
+    const db = JSON.parse(localStorage.getItem(key)) || {
+      plans: [{ name: "Themenplan 015", topics: template }],
+      groups: [
+        {
+          name: "Zugtrupp",
+          plan: 0,
+          members: [
+            "Lena Fischer",
+            "Jonas Weber",
+            "Mia Schneider",
+            "Felix Bauer",
+            "Sara Hoffmann",
+            "David Koch",
+            "Emma Wagner",
+          ].map((name, i) => ({
+            name,
+            active: i !== 6,
+            hours: Object.fromEntries(
+              template
+                .slice(0, [42, 35, 39, 29, 44, 37, 18][i])
+                .map((t) => [t.id, t.minutes]),
+            ),
+          })),
+        },
+      ],
+      next: 46,
+    };
+    const main = document.querySelector("main"),
+      dialog = document.querySelector("dialog"),
+      form = document.querySelector("form");
+    let page = 0,
+      group = db.groups[0],
+      member,
+      plan;
+    const btn = (label, action, style = "") =>
+      `<button type="button" class="${style}" onclick="${action}">${label}</button>`;
+    const add = (label, action) => btn(icon(4) + label, action, "primary");
+    const table = (heads, rows) =>
+      `<div class="scroll"><table><thead><tr>${heads.map((x) => "<th>" + x + "</th>").join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+    const progress = (n) =>
+      `<div class="inline"><div class="track"><div style="width:${n}%"></div></div><b>${n} %</b></div>`;
+    function go(i) {
+      page = i;
+      member = plan = null;
+      render();
+    }
+    function save() {
+      localStorage.setItem(key, JSON.stringify(db));
+      render();
+    }
+    function render() {
+      document.querySelector("nav").innerHTML =
+        '<div class="brand">' +
+        icon(0) +
+        "Lernstand</div>" +
+        ["Übersicht", "Gruppen", "Lehrpläne"]
+          .map((x, i) =>
+            btn(icon(i + 1) + x, "go(" + i + ")", page === i ? "on" : ""),
+          )
+          .join("");
+      if (member || plan) detail();
+      else if (page) manage();
+      else overview();
+    }
+    function overview() {
+      if (!group) {
+        main.innerHTML =
+          '<div class="row"><h1>Ausbildungsstand</h1>' +
+          add("Gruppe erstellen", "editGroup()") +
+          "</div>";
+        return;
+      }
+      const p = db.plans[group.plan],
+        topics = p.topics,
+        total = target(topics);
+      const active = group.members.filter((m) => m.active);
+      const n = percent(
+        sum(active, (m) => credit(m, topics)),
+        total * active.length,
+      );
+      const waves = Array.from(
+        { length: 36 },
+        (_, i) =>
+          `<path d="M0 ${240 - i * 3} C220 ${200 - i * 7} 240 ${-130 + i * 12} 630 ${100 - i * 5}"/>`,
+      ).join("");
+      main.innerHTML = `<div class="row"><h1>Ausbildungsstand</h1>
+ <div class="inline">${icon(2)}<select aria-label="Gruppe" onchange="group=db.groups[this.selectedIndex];render()">${db.groups.map((g) => `<option ${g === group ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select></div></div>
+ <section class="hero row"><svg class="waves" viewBox="0 0 600 200" preserveAspectRatio="none" stroke="#70dfcb" stroke-opacity=".18" fill="none">${waves}</svg>
+ <div><small>${icon(3)} &nbsp; Lehrplan</small><h2>${esc(p.name)}</h2>
+ <div class="stats"><div><b>${active.length}</b><small>Aktive Mitglieder</small></div><div><b>${topics.length}</b><small>Themen</small></div><div><b>${time(total)} h</b><small>Sollzeit je Person</small></div></div></div>
+ <div class="ring" style="--progress:${n}%"><b>${n} %</b><small>Gruppenstand</small></div></section>
+ <article><div class="row"><h2>Mitglieder <span class="count">${group.members.length}</span></h2>
+ <div class="inline"><div class="search">${icon(5)}<input type="search" placeholder="Mitglied suchen" aria-label="Mitglied suchen" oninput="filterRows(this.value)"></div>${add("Mitglied hinzufügen", "editMember()")}</div></div>
+ ${table(
+   ["Name", "Status", "Istzeit", "Angerechnet", "Fortschritt", ""],
+   group.members.map((m, i) => {
+     const done = credit(m, topics);
+     const color = [165, 212, 267, 32, 340][i % 5];
+     return `<tr data-click onclick="openMember(${i})"><td><div class="person"><span class="avatar" style="background:hsl(${color} 65% 92%);color:hsl(${color} 53% 32%)">${esc(
+       m.name
+         .split(/\s+/)
+         .slice(0, 2)
+         .map((x) => x[0])
+         .join("")
+         .toUpperCase(),
+     )}</span><b>${esc(m.name)}</b></div></td>
+ <td><span class="badge ${m.active ? "" : "off"}">● &nbsp;${m.active ? "Aktiv" : "Inaktiv"}</span></td><td>${time(sum(topics, (t) => actual(m, t)))} h</td><td>${time(done)} h</td><td>${progress(percent(done, total))}</td><td><button class="link" aria-label="Details öffnen">${icon(6)}</button></td></tr>`;
+   }),
+ )}<footer id="empty" ${group.members.length ? "hidden" : ""}>Keine Mitglieder gefunden</footer></article>
+ <footer>Der Gruppenstand berücksichtigt nur aktive Mitglieder. Pro Thema zählt höchstens die Sollzeit.</footer>`;
+    }
+    function filterRows(value) {
+      const rows = [...main.querySelectorAll("tbody tr")];
+      rows.forEach(
+        (row, i) =>
+          (row.hidden = !group.members[i].name
+            .toLowerCase()
+            .includes(value.trim().toLowerCase())),
+      );
+      document.querySelector("#empty").hidden = rows.some((r) => !r.hidden);
+    }
+    function openMember(i) {
+      member = group.members[i];
+      render();
+    }
+    function manage() {
+      const groups = page === 1;
+      const list = groups ? db.groups : db.plans;
+      main.innerHTML = `<div class="row"><h1>${groups ? "Gruppen" : "Lehrpläne"}</h1>${groups ? add("Gruppe erstellen", "editGroup()") : add("Lehrplan erstellen", "editPlan()")}</div>
+ <article>${table(
+   groups
+     ? ["Gruppe", "Lehrplan", "Mitglieder", ""]
+     : ["Lehrplan", "Themen", "Sollzeit", ""],
+   list.map(
+     (x, i) =>
+       `<tr><td><b>${esc(x.name)}</b></td><td>${groups ? esc(db.plans[x.plan].name) : x.topics.length}</td><td>${groups ? x.members.length : time(target(x.topics)) + " h"}</td><td><div class="inline">${groups ? btn("Öffnen", "group=db.groups[" + i + "];go(0)") + btn("Bearbeiten", "editGroup(" + i + ")", "link") : btn("Themen bearbeiten", "plan=db.plans[" + i + "];render()")}</div></td></tr>`,
+   ),
+ )}</article>`;
+    }
+    function detail() {
+      const p = plan || db.plans[group.plan],
+        topics = p.topics;
+      const sections = [...new Set(topics.map((t) => t.section))];
+      const pct = (list) => percent(credit(member, list), target(list)) + " %";
+      main.innerHTML = `<div class="row">${btn(icon(7) + (member ? "Übersicht" : "Lehrpläne"), "go(page)", "link")}
+ <div class="inline">${member ? btn("Mitglied bearbeiten", "editMember(member)") : btn("Lehrplan bearbeiten", "editPlan(plan)") + add("Thema hinzufügen", "editTopic()")}</div></div>
+ <h1>${esc((member || plan).name)}</h1><p>${member ? esc(p.name) + " · " + pct(topics) + " erreicht · " : ""}${topics.length} Themen · ${time(target(topics))} h Sollzeit</p>
+ ${sections
+   .map((s, i) => {
+     const list = topics.filter((t) => t.section === s);
+     return `<article><details data-section="${esc(s)}" ${i === 0 ? "open" : ""}><summary><span>${time(target(list))} h ${member ? " · " + pct(list) : ""}</span>${esc(s)}</summary>
+ ${table(
+   member
+     ? ["Thema", "Sollzeit", "Istzeit", "Fortschritt", ""]
+     : ["Thema", "Sollzeit", ""],
+   list.map(
+     (t) =>
+       `<tr><td>${esc(t.name)}</td><td>${time(t.minutes)} h</td>${member ? `<td>${time(actual(member, t))} h</td><td>${progress(percent(actual(member, t), t.minutes))}</td>` : ""}<td>${btn(member ? "Zeit erfassen" : "Bearbeiten", (member ? "editTime" : "editTopic") + "(" + topics.indexOf(t) + ")")}</td></tr>`,
+   ),
+ )}</details></article>`;
+   })
+   .join(
+     "",
+   )}${topics.length ? "" : "<p>Dieser Lehrplan enthält noch keine Themen.</p>"}`;
+    }
+    const field = (label, value = "", name = "name") =>
+      `<label>${label}<input required maxlength="90" pattern=".*\\S.*" name="${name}" value="${esc(value)}"></label>`;
+    function modal(title, fields, submit, remove) {
+      form.innerHTML = `<h2>${esc(title)}</h2>${fields}<p role="alert" class="danger"></p><div class="row">${remove ? btn("Löschen", "", "danger") : ""}<div class="inline">${btn("Abbrechen", "dialog.close()")}<button class="primary">Speichern</button></div></div>`;
+      function finish() {
+        const opened = [...main.querySelectorAll("details[open]")].map(
+          (d) => d.dataset.section,
+        );
+        dialog.close();
+        save();
+        main
+          .querySelectorAll("details")
+          .forEach(
+            (d) =>
+              (d.open = !opened.length || opened.includes(d.dataset.section)),
+          );
+      }
+      if (remove)
+        form.querySelector("button.danger").onclick = () => {
+          if (confirm("Eintrag und zugehörige Zeiten endgültig löschen?")) {
+            remove();
+            finish();
+          }
+        };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const values = Object.fromEntries(new FormData(form));
+        for (const k in values) values[k] = values[k].trim();
+        const error = submit(values);
+        if (error) form.querySelector("[role=alert]").textContent = error;
+        else finish();
+      };
+      dialog.showModal();
+    }
+    function editGroup(i) {
+      const g = db.groups[i];
+      if (!db.plans.some(Boolean)) {
+        alert("Bitte zuerst einen Lehrplan erstellen.");
+        go(2);
+        return;
+      }
+      modal(
+        g ? "Gruppe bearbeiten" : "Gruppe erstellen",
+        field("Gruppenname", g?.name) +
+          `<label>Lehrplan<select name="plan">${db.plans.map((p, j) => `<option value="${j}" ${g?.plan === j ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>` +
+          (g
+            ? "<p>Bei einem Wechsel bleiben die Zeiten im bisherigen Lehrplan gespeichert.</p>"
+            : ""),
+        (v) => {
+          if (db.groups.some((x) => x !== g && x.name === v.name))
+            return "Gruppenname bereits vergeben.";
+          const x = g || { members: [] };
+          Object.assign(x, { name: v.name, plan: Number(v.plan) });
+          if (!g) db.groups.push(x);
+          group = x;
+        },
+        g
+          ? () => {
+              db.groups.splice(i, 1);
+              group = db.groups[0];
+            }
+          : null,
+      );
+    }
+    function editPlan(p) {
+      modal(
+        p ? "Lehrplan bearbeiten" : "Lehrplan erstellen",
+        field("Bezeichnung", p?.name),
+        (v) => {
+          if (db.plans.some((x) => x !== p && x.name === v.name))
+            return "Bezeichnung bereits vergeben.";
+          if (p) p.name = v.name;
+          else {
+            plan = { name: v.name, topics: [] };
+            db.plans.push(plan);
+          }
+        },
+        p && !db.groups.some((g) => db.plans[g.plan] === p)
+          ? () => {
+              p.topics.forEach(clearTime);
+              const index = db.plans.indexOf(p);
+              db.plans.splice(index, 1);
+              db.groups.forEach((g) => {
+                if (g.plan > index) g.plan--;
+              });
+              plan = null;
+            }
+          : null,
+      );
+    }
+    function clearTime(t) {
+      db.groups.forEach((g) => g.members.forEach((m) => delete m.hours[t.id]));
+    }
+    function editMember(m) {
+      modal(
+        m ? "Mitglied bearbeiten" : "Mitglied hinzufügen",
+        field("Name", m?.name) +
+          `<label class="inline"><input name="active" type="checkbox" ${m && !m.active ? "" : "checked"}>Aktiv</label>`,
+        (v) => {
+          const x = m || { hours: {} };
+          Object.assign(x, { name: v.name, active: !!v.active });
+          if (!m) group.members.push(x);
+        },
+        m
+          ? () => {
+              group.members.splice(group.members.indexOf(m), 1);
+              member = null;
+            }
+          : null,
+      );
+    }
+    function minutes(value) {
+      if (!/^\d{1,5}:[0-5]\d$/.test(value)) return NaN;
+      const [h, m] = value.split(":").map(Number);
+      return h * 60 + m;
+    }
+    function editTopic(i) {
+      const t = plan.topics[i];
+      modal(
+        t ? "Thema bearbeiten" : "Thema hinzufügen",
+        field(
+          "Lernabschnitt",
+          t?.section || plan.topics.at(-1)?.section || "LA 1",
+          "section",
+        ) +
+          field("Thema", t?.name) +
+          field("Sollzeit (h:mm)", time(t?.minutes ?? 60), "duration") +
+          "<p>Änderungen gelten für alle Gruppen mit diesem Lehrplan.</p>",
+        (v) => {
+          const duration = minutes(v.duration);
+          if (!duration)
+            return "Bitte eine positive Sollzeit eingeben, z. B. 1:30.";
+          if (
+            plan.topics.some(
+              (x) => x !== t && x.section === v.section && x.name === v.name,
+            )
+          )
+            return "Thema im Abschnitt bereits vorhanden.";
+          const x = t || { id: db.next++ };
+          Object.assign(x, {
+            name: v.name,
+            section: v.section,
+            minutes: duration,
+          });
+          if (!t) plan.topics.push(x);
+        },
+        t
+          ? () => {
+              clearTime(t);
+              plan.topics.splice(i, 1);
+            }
+          : null,
+      );
+    }
+    function editTime(i) {
+      const t = db.plans[group.plan].topics[i];
+      modal(
+        member.name + " · " + t.name,
+        field("Gesamte Istzeit (h:mm)", time(actual(member, t)), "duration") +
+          "<p>Sollzeit " +
+          time(t.minutes) +
+          " h</p>",
+        (v) => {
+          const duration = minutes(v.duration);
+          if (isNaN(duration)) return "Bitte eine Zeit wie 2:30 eingeben.";
+          member.hours[t.id] = duration;
+        },
+      );
+    }
+    render();
+  </script>
+</html>
